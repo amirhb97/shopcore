@@ -13,3 +13,4 @@ logs/
 
 .vscode/
 .idea/
+.sentry-native/

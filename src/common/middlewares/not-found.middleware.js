@@ -1,8 +1,10 @@
-export function notFoundHandler(req, res) {
-  return res.status(404).json({
-    success: false,
-    message: 'Route not found',
-    data: null,
-    errors: [],
-  });
+import { AppError } from '../errors/app-error.js';
+
+export function notFoundHandler(req, res, next) {
+  next(
+    new AppError('Route not found', {
+      statusCode: 404,
+      code: 'ROUTE_NOT_FOUND',
+    })
+  );
 }
